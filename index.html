@@ -5,13 +5,49 @@
   <meta charset="UTF-8">
   <title>Sir Ji Animation</title>
   <style>
+    /* Basic Body Styles */
     body {
       background-color: #fff;
       font-family: Arial, sans-serif;
       text-align: center;
       padding-top: 100px;
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
     }
 
+    /* Snowfall Animation */
+    @keyframes snowflakes {
+      0% {
+        transform: translateY(-10px);
+      }
+      100% {
+        transform: translateY(100vh);
+      }
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -10px;
+      color: #00bfff;
+      font-size: 2rem;
+      opacity: 0.7;
+      animation: snowflakes 10s linear infinite;
+    }
+
+    .snowflake:nth-child(odd) {
+      font-size: 3rem;
+      animation-duration: 12s;
+      animation-delay: 2s;
+    }
+
+    .snowflake:nth-child(even) {
+      font-size: 1.5rem;
+      animation-duration: 8s;
+      animation-delay: 4s;
+    }
+
+    /* Emoji, Text 1, and Text 2 Styles */
     .emoji,
     .text1,
     .text2 {
@@ -37,16 +73,31 @@
     .text2 {
       font-size: 24px;
       margin-top: 15px;
-      color: red;
+      color: #f39c12; /* Changed to a golden color */
     }
+
+    /* Snowflakes spread across the screen */
+    .snowflake:nth-child(1) { left: 10%; animation-duration: 9s; }
+    .snowflake:nth-child(2) { left: 25%; animation-duration: 11s; animation-delay: 3s; }
+    .snowflake:nth-child(3) { left: 50%; animation-duration: 13s; animation-delay: 5s; }
+    .snowflake:nth-child(4) { left: 75%; animation-duration: 10s; animation-delay: 2s; }
+    .snowflake:nth-child(5) { left: 90%; animation-duration: 8s; animation-delay: 4s; }
+
   </style>
 </head>
 
 <body>
 
-  <div id="flower" class="emoji">🌸</div>
-  <div id="text1" class="text1">Oooooo sir ji 🐒</div>
-  <div id="text2" class="text2">Kya kar rahe ho motuu? ❤️</div>
+  <!-- Snowflakes Effect -->
+  <div class="snowflake">❄️</div>
+  <div class="snowflake">❄️</div>
+  <div class="snowflake">❄️</div>
+  <div class="snowflake">❄️</div>
+  <div class="snowflake">❄️</div>
+
+  <div id="flower" class="emoji">🌷</div> <!-- Changed flower emoji to tulip -->
+  <div id="text1" class="text1">Oooooo sir ji 🐵</div> <!-- Changed monkey emoji -->
+  <div id="text2" class="text2">Kya kar rahe ho motuu? ✨</div> <!-- Changed heart emoji -->
 
   <script>
     // Step-by-step reveal
@@ -64,6 +115,5 @@
   </script>
 
 </body>
-
 
 </html>
